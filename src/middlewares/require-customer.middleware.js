@@ -1,12 +1,20 @@
-function requireCustomer(req, res, next) {
-  const customerId = req.user?.customerId;
+const { z } = require("zod");
 
-  if (!customerId) {
-    return res.status(401).json({
+function requireCustomer(req, res, next) {
+  const result = z.string().uuid().safeParse(
+    req.get("X-Customer-Id")
+  );
+
+  if (!result.success) {
+    return res.status(400).json({
       success: false,
-      message: "Authentication required",
+      message: "A valid X-Customer-Id header is required",
     });
   }
+
+  req.user = {
+    customerId: result.data,
+  };
 
   next();
 }
