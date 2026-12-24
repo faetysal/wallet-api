@@ -10,6 +10,7 @@
     "migrate:up": "node-pg-migrate up --migrations-dir migrations",
     "migrate:down": "node-pg-migrate down --migrations-dir migrations",
     "migrate:create": "node-pg-migrate create",
+    "reconcile": "node src/scripts/reconcile-wallets.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

@@ -4,12 +4,18 @@ const helmet = require("helmet");
 
 const customerRoutes = require("./modules/customers/customer.routes");
 const walletRoutes = require("./modules/wallets/wallet.routes");
+const transferRoutes = require("./modules/transfers/transfer.routes");
+const paymentxRoutes = require("./modules/webhooks/paymentx.routes");
+const transactionRoutes = require("./modules/transactions/transaction.routes");
 const { errorHandler } = require("./middlewares/error.middleware");
 
 const app = express();
 
 // Security-related HTTP headers
 app.use(helmet());
+
+// Webhooks need the unparsed request body for signature verification.
+app.use("/webhooks/paymentx", paymentxRoutes);
 
 // Parse JSON request bodies
 app.use(express.json({ limit: "32kb" }));
@@ -23,8 +29,10 @@ app.get("/health", (req, res) => {
 });
 
 // API routes
+app.use("/", transactionRoutes);
 app.use("/customers", customerRoutes);
 app.use("/wallets", walletRoutes);
+app.use("/transfers", transferRoutes);
 
 // Handle unknown endpoints
 app.use((req, res) => {
